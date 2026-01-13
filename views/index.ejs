@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather app</title>
+
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body>
+    <section class="main">
+      <div id="preloader">
+        <div class="loader"></div>
+      </div>
+
+      <div id="content" style="display: none">
+        <h1>Check Weather</h1>
+
+        <form action="/" method="post" id="WeatherForm">
+          <label for="cityName">City :</label>
+          <input type="text" name="cityName" id="cityName" />
+          <p id="form-message" class="red"></p>
+          <button type="submit" class="submit">Check</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- load jQuery (CDN to avoid local path issues) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- your script must come AFTER jQuery -->
+    <script src="/Jquery/jquery-3.7.1.min.js"></script>
+    <script src="/JS/script.js"></script>
+  </body>
+</html>
