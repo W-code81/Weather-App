@@ -1,10 +1,10 @@
 const express = require("express");
-
-// native node module for making get requests to external servers
-const https = require("https");
-require ("dotenv").config()
 const app = express();
 const port = 3000;
+const https = require("https");// native node module for making get requests to external servers
+require ("dotenv").config()
+const date  = require (__dirname + "/public/JS/date.js");
+const day = date.getDate();
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static("public"));
@@ -34,9 +34,16 @@ app.post("/", (req, res) => {
       `);
     }
 
-    response.on("data", (data) => {
+    let data = "";
+
+    response.on("data", (chunk) => { //accumulates all the data before parsing data
+      data += chunk;
+    });
+
+    response.on("end", () => { // waits for complete response before parsing data
       try {
         const weatherData = JSON.parse(data);
+        log( weatherData);
 
         const temp = weatherData.main.temp;
         const desc = weatherData.weather[0].description;
@@ -47,7 +54,8 @@ app.post("/", (req, res) => {
           cityName : cityName ,
           temp : temp,
           desc : desc,
-          imageURL : imageURL
+          imageURL : imageURL,
+          day: day
         });
 
       } catch (err) {
@@ -58,6 +66,10 @@ app.post("/", (req, res) => {
         `);
       }
     });
+
+  }).on("error", (err) => { //catches network error without crashing
+    console.error("API request error:", err);
+    res.render("error")
   });
 });
 
