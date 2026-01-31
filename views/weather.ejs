@@ -27,12 +27,19 @@
       padding: 25px 20px;
     }
 
-    h1 {
-      font-size: 1.3rem;
-      font-weight: 600;
+    .cntr{
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .btm{
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+      font-weight: 600;
       margin-bottom: 20px;
     }
 
@@ -77,8 +84,8 @@
 
 <body>
 
-  <h1 class="wht"><i class="fas fa-location-dot wht"></i> <%= cityName %></h1>
-  <p><%= day %></p>
+  <h1 class="wht cntr"><i class="fas fa-location-dot wht"></i> <%= cityName %></h1>
+  <p class="wht cntr btm"><i class="fas fa-calendar wht"></i><%= day %></p>
 
   <div class="card shadow weather-card text-center">
 

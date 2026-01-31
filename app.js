@@ -43,7 +43,7 @@ app.post("/", (req, res) => {
     response.on("end", () => { // waits for complete response before parsing data
       try {
         const weatherData = JSON.parse(data);
-        log( weatherData);
+        console.log( weatherData);
 
         const temp = weatherData.main.temp;
         const desc = weatherData.weather[0].description;

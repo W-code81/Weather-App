@@ -2,9 +2,10 @@ exports.getDate = () =>{
 const today = new Date();
 
 const options = {
-    weekday: "long",
-    month: "long",
-    day:"numeric"
+    weekday: "short",
+    month: "short",
+    day:"numeric",
+    // year: "numeric"
 }
 
 return today.toLocaleDateString("en-US" , options)
